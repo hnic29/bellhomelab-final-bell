@@ -36,11 +36,9 @@ flowchart LR
     B --> C[2 · Strip<br/>remove groups,<br/>ACLs and shares]
     C --> D[3 · Seal<br/>re-inspect, write<br/>hashed evidence]
     D --> E[4 · Sound<br/>ledger entry<br/>+ alert]
-    B -.-> P[(Proxmox VE)]
-    B -.-> S[(Synology DSM)]
-    C -.-> P
-    C -.-> S
-    D --> N[/NAS share:<br/>evidence JSON/]
+    B -.-> H[(Proxmox VE<br/>Synology DSM<br/>your apps)]
+    C -.-> H
+    D --> N[/Evidence JSON<br/>on a NAS share/]
     E --> L[/Hash-chained<br/>ledger/]
     E --> T{{ntfy / webhook}}
 ```
