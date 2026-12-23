@@ -10,6 +10,10 @@ When a housemate moves out or a contractor finishes a job, their accounts tend t
 
 It runs entirely on your own hardware. No cloud account, no SaaS, no runtime dependencies.
 
+![The roster: one person's accounts, groups, credentials and access across seven systems](docs/roster.jpg)
+
+*Screenshots are from the built-in demo lab. Every person, account and token name in them is fictional.*
+
 ## Try it in 30 seconds
 
 ```bash
@@ -49,6 +53,10 @@ flowchart LR
 | **Sound** | The run is appended to the ledger and an alert is pushed. | AU-2, AU-9, AU-12, PS-4(2) |
 
 The **Controls** tab in the app explains each mapping, and marks which ones depend on how you deploy rather than on the code.
+
+![A finished run: the four phases, each action's outcome, and the sealed evidence](docs/run.jpg)
+
+![The hash-chained ledger](docs/ledger.jpg)
 
 ### Design choices worth knowing
 

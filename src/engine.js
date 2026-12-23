@@ -86,6 +86,7 @@ export async function* offboard({ username, dryRun = false, reason = '', operato
 
   const dir = join(evidenceDir, startedAt.slice(0, 10));
   const file = join(dir, `${runId}.json`);
+  const shown = `${startedAt.slice(0, 10)}/${runId}.json`; // never surface the server's absolute path in the UI
   try {
     mkdirSync(dir, { recursive: true });
     report.status = dryRun ? 'dry-run' : failed() ? 'partial' : 'complete';
@@ -94,9 +95,9 @@ export async function* offboard({ username, dryRun = false, reason = '', operato
     const body = JSON.stringify(report, null, 2);
     writeFileSync(file, body, { flag: 'wx' });
     report.evidence = { file, sha256: sha256(body) };
-    yield record('seal', null, { action: 'Write evidence file', target: file, status: 'done', detail: `sha256 ${report.evidence.sha256.slice(0, 16)}…` });
+    yield record('seal', null, { action: 'Write evidence file', target: shown, status: 'done', detail: `sha256 ${report.evidence.sha256.slice(0, 16)}…` });
   } catch (e) {
-    yield record('seal', null, { action: 'Write evidence file', target: file, status: 'failed', detail: e.message });
+    yield record('seal', null, { action: 'Write evidence file', target: shown, status: 'failed', detail: e.message });
   }
   yield { type: 'phase', phase: 'seal', status: 'done' };
 
