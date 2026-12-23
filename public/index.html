@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Final Bell · BellHomelab</title>
+  <link rel="icon" href="/bell.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Final Bell home">
+      <svg id="bell" class="bell" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 5a3 3 0 0 0-3 3v1.3C14.6 10.9 10 16.8 10 24v7.5L6.5 36a1.6 1.6 0 0 0 1.3 2.6h32.4a1.6 1.6 0 0 0 1.3-2.6L38 31.500V24c0-7.200-4.600-13.100-11-14.700V8a3 3 0 0 0-3-3z" fill="currentColor"/>
+        <circle class="clapper" cx="24" cy="42.500" r="3.200" fill="currentColor"/>
+      </svg>
+      <span>
+        <strong>Final Bell</strong>
+        <small>a BellHomelab project</small>
+      </span>
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <button data-view="roster" aria-current="page">Roster</button>
+      <button data-view="ledger">Ledger</button>
+      <button data-view="controls">Controls</button>
+    </nav>
+    <div class="top-right">
+      <span id="mode" class="pill"></span>
+      <span id="chain" class="pill" hidden></span>
+      <button id="sound" class="ghost" aria-pressed="true" title="Toggle the bell sound">Sound on</button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <footer class="foot">
+    <span>When someone leaves the lab, ring them out everywhere at once.</span>
+    <span id="systems"></span>
+  </footer>
+
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title">Ring the final bell</h2>
+      <p id="confirm-lede"></p>
+      <label class="check"><input type="checkbox" id="dry"> <span><strong>Dry run</strong> — show the plan, change nothing</span></label>
+      <label>Reason <input id="reason" maxlength="200" placeholder="Moved out, contract ended…"></label>
+      <label>Your name <input id="operator" maxlength="64" placeholder="Who is ringing the bell?"></label>
+      <label id="typed-wrap">Type <code id="typed-name"></code> to confirm <input id="typed" autocomplete="off" spellcheck="false"></label>
+      <menu>
+        <button type="button" id="cancel" class="ghost">Cancel</button>
+        <button value="go" id="go" class="brass">Ring the bell</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="token" aria-labelledby="token-title">
+    <form method="dialog">
+      <h2 id="token-title">Admin token</h2>
+      <p>This instance is connected to real systems. Enter the <code>ADMIN_TOKEN</code> it was started with.</p>
+      <label>Token <input id="token-input" type="password" autocomplete="off"></label>
+      <menu><button value="ok" class="brass">Unlock</button></menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

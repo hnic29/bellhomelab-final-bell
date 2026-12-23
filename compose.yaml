@@ -1,0 +1,18 @@
+# Works with Synology Container Manager ("Project") and with Docker inside a Proxmox LXC or VM.
+services:
+  final-bell:
+    build: .
+    container_name: final-bell
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      # Ledger and evidence. On Synology, point this at an encrypted shared folder,
+      # e.g. /volume1/final-bell:/data, and enable snapshots on that share.
+      - ./data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

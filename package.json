@@ -1,0 +1,13 @@
+{
+  "name": "bellhomelab-final-bell",
+  "version": "1.0.0",
+  "description": "One-click account offboarding for a Proxmox + Synology homelab, with hash-chained audit evidence mapped to NIST SP 800-53 Rev 5.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}
