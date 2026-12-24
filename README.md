@@ -148,10 +148,6 @@ Covers a full run and its verified end state, dry-run immutability, partial-fail
 - Synology does not publish its user-management API; the connector follows community documentation and does not enumerate per-user share permissions (group-granted shares are covered).
 - Apps other than Proxmox and Synology exist only in the simulated lab until a connector is written for them.
 
-## Background
-
-Final Bell is a ground-up homelab take on the idea behind [OffboardIQ](https://github.com/joserodriguezthe1/offboardiq), which automates IAM offboarding on AWS. This project shares no code with it: it swaps the cloud services for self-hosted equivalents, adds end-state verification, dry runs and a hash-chained ledger, and ships with a UI.
-
 ## License
 
 MIT
